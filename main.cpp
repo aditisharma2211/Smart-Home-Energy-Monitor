@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-// Base class
+// base class
 class Appliance {
 protected:
     string name;
@@ -78,7 +78,7 @@ int main() {
     Cooler cooler;
     Light light;
 
-    Appliance* home[3] = {&heater, &cooler, &light};  //array of object
+    Appliance* home[3] = {&heater, &cooler, &light};  //array of
 
     double totalEnergy = 0;
 
