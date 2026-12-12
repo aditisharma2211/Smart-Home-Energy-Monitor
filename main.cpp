@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-// base class
+// Base class
 class Appliance {
 protected:
     string name;
@@ -14,7 +14,7 @@ protected:
 public:
     Appliance(string applianceName, double limit, int hours) {
         name = applianceName;
-        ratedLimit = limit; // Cannot be changed later
+        ratedLimit = limit;
         operatingHours = hours;
     }
 
@@ -44,45 +44,87 @@ public:
 };
 
 
+// Derived class
 class Heater : public Appliance {
+    double actualPower;
+
 public:
-    Heater() : Appliance("Heater", 1800, 4) {}
+    Heater(int hours, double powerValue)
+        : Appliance("Heater", 1800, hours) {
+        actualPower = powerValue;
+    }
 
     double power() const override {
-        return 2000;
+        return actualPower;
     }
 };
 
 
 class Cooler : public Appliance {
+    double actualPower;
+
 public:
-    Cooler() : Appliance("Cooler", 1800, 8) {}
+    Cooler(int hours, double powerValue)
+        : Appliance("Cooler", 1800, hours) {
+        actualPower = powerValue;
+    }
 
     double power() const override {
-        return 1500;
+        return actualPower;
     }
 };
 
 
 class Light : public Appliance {
+    double actualPower;
+
 public:
-    Light() : Appliance("Light", 25, 6) {}
+    Light(int hours, double powerValue)
+        : Appliance("Light", 25, hours) {
+        actualPower = powerValue;
+    }
 
     double power() const override {
-        return 20;
+        return actualPower;
     }
 };
 
-int main() {
-    Heater heater;
-    Cooler cooler;
-    Light light;
 
-    Appliance* home[3] = {&heater, &cooler, &light};  //array of
+int main() {
+    double powerValue;
+    int hours;
+
+    cout << "\nSMART HOME ENERGY MONITOR\n\n";
+
+    cout << "HEATER\n";
+    cout << "Enter actual power (W): ";
+    cin >> powerValue;
+    cout << "Enter operating hours: ";
+    cin >> hours;
+
+    Heater heater(hours, powerValue);
+
+    cout << "\nCOOLER\n";
+    cout << "Enter actual power (W): ";
+    cin >> powerValue;
+    cout << "Enter operating hours: ";
+    cin >> hours;
+
+    Cooler cooler(hours, powerValue);
+
+    cout << "\nLIGHT\n";
+    cout << "Enter actual power (W): ";
+    cin >> powerValue;
+    cout << "Enter operating hours: ";
+    cin >> hours;
+
+    Light light(hours, powerValue);
+
+    Appliance* home[3] = {&heater, &cooler, &light};
 
     double totalEnergy = 0;
 
-    cout << "\nSMART HOME ENERGY MONITOR\n\n";
+    cout << "\n\nENERGY CONSUMPTION REPORT\n\n";
 
     cout << left << setw(12) << "Appliance"
          << right << setw(12) << "Power(W)"
@@ -90,6 +132,7 @@ int main() {
          << setw(15) << "Energy(kWh)" << '\n';
 
     for (int i = 0; i < 3; i++) {
+
         double energy = home[i]->energyConsumed();
         totalEnergy += energy;
 
